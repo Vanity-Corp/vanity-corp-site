@@ -1,472 +1,270 @@
 // components/Navbar.tsx
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Button } from "./ui/button";
-import { ContactModal } from "./ContactModal";
-import { Menu as MenuIcon, X as CloseIcon, ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
-type Service = {
-  image: string;
-  title: string;
-  description: string;
-  link: string;
-};
+import { cn } from "@/lib/utils";
+import {
+  EXPERTISE_LINKS,
+  MAIN_LINKS,
+  PRIMARY_CTA,
+  ROUTES,
+  type NavLink,
+} from "@/lib/site-nav";
 
-const SERVICES: Service[] = [
-  {
-    image: "/newicones/green screend.png",
-    title: "STUDIO DE TOURNAGE",
-    description: "De l’idéation à la publication",
-    link: "studio-de-tournage",
-  },
-  {
-    image: "/newicones/story board.png",
-    title: "Accompagnement stratégique",
-    description: "Community management & audit digital",
-    link: "accompagnement-strategique",
-  },
-  {
-    image: "/newicones/camera.png",
-    title: "Audiovisuel",
-    description: "Production vidéo / photo",
-    link: "audiovisuel",
-  },
-];
-
-// Identifiants des services à désactiver
-const DISABLED_SERVICE_IDS = ["accompagnement-strategique", "audiovisuel"];
+const linkBase =
+  "rounded-full px-4 py-2 font-body text-label-lg transition-colors duration-state-change ease-state-change";
 
 export default function Navbar({
   hasArticles = false,
 }: {
   hasArticles?: boolean;
 }): JSX.Element {
-  const [isOpen, setIsOpen] = useState(false); // mobile menu
-  const [megaOpen, setMegaOpen] = useState(false); // desktop mega open
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [isFullScreen, setIsFullScreen] = useState(false);
-  const [megaTop, setMegaTop] = useState(0);
-
-  const navRef = useRef<HTMLDivElement | null>(null);
-  const closeTimerRef = useRef<number | null>(null);
   const pathname = usePathname();
-  const isHomPage = pathname === "/";
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [expertiseOpen, setExpertiseOpen] = useState(false);
+  const [mobileExpertiseOpen, setMobileExpertiseOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const closeTimer = useRef<number | null>(null);
 
-  // Decide full-screen breakpoint and compute top offset
+  const links: NavLink[] = hasArticles
+    ? [...MAIN_LINKS, { label: "Actualités", href: ROUTES.blog }]
+    : MAIN_LINKS;
+
+  const isActive = (href: string) =>
+    !href.includes("#") && href !== "/" && pathname.startsWith(href);
+  const expertiseActive = EXPERTISE_LINKS.some((l) => isActive(l.href));
+
+  // Close every menu on navigation.
   useEffect(() => {
-    function update() {
-      const vw = window.innerWidth;
-      setIsFullScreen(vw <= 1152);
+    setMobileOpen(false);
+    setExpertiseOpen(false);
+    setMobileExpertiseOpen(false);
+  }, [pathname]);
 
-      if (navRef.current) {
-        const rect = navRef.current.getBoundingClientRect();
-        setMegaTop(Math.ceil(rect.bottom));
+  // Close the dropdown on outside click / Escape.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setExpertiseOpen(false);
       }
-    }
-
-    update();
-    window.addEventListener("resize", update);
-    window.addEventListener("scroll", update);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setExpertiseOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener("resize", update);
-      window.removeEventListener("scroll", update);
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+      if (closeTimer.current) window.clearTimeout(closeTimer.current);
     };
   }, []);
 
-  // Prevent body horizontal scroll when full-screen mega is open
-  useEffect(() => {
-    if (megaOpen && isFullScreen) {
-      const prev = {
-        overflow: document.body.style.overflow,
-        overflowX: document.body.style.overflowX,
-      };
-      document.body.style.overflow = "hidden";
-      document.body.style.overflowX = "hidden";
-      return () => {
-        document.body.style.overflow = prev.overflow;
-        document.body.style.overflowX = prev.overflowX;
-      };
-    }
-    return;
-  }, [megaOpen, isFullScreen]);
-
-  // Clear timer on unmount
-  useEffect(() => {
-    return () => {
-      if (closeTimerRef.current) {
-        window.clearTimeout(closeTimerRef.current);
-        closeTimerRef.current = null;
-      }
-    };
-  }, []);
-
-  const openMega = () => {
-    if (closeTimerRef.current) {
-      window.clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
-    setMegaOpen(true);
+  const openExpertise = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    setExpertiseOpen(true);
   };
-
-  const scheduleCloseMega = (delay = 150) => {
-    if (closeTimerRef.current) {
-      window.clearTimeout(closeTimerRef.current);
-    }
-    closeTimerRef.current = window.setTimeout(() => {
-      setMegaOpen(false);
-      closeTimerRef.current = null;
-    }, delay);
+  const scheduleClose = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setExpertiseOpen(false), 150);
   };
-
-  const basePanelStyles =
-    "transition-all duration-180 ease-in-out bg-black/60 border border-gray-700 p-6 backdrop-blur-lg shadow-2xl";
-  const visible = "opacity-100 translate-y-0 scale-100 pointer-events-auto";
-  const hidden = "opacity-0 translate-y-2 scale-95 pointer-events-none";
-
-  const panelStyle: React.CSSProperties = isFullScreen
-    ? {
-        position: "fixed",
-        top: `${megaTop}px`,
-        left: 0,
-        right: 0,
-        width: "100%",
-        borderRadius: 0,
-        zIndex: 1000,
-      }
-    : {
-        position: "fixed",
-        top: `${megaTop}px`,
-        left: "50%",
-        transform: "translateX(-50%)",
-        width: "fit-content",
-        borderRadius: 16,
-        zIndex: 1000,
-      };
 
   return (
-    <nav ref={navRef} className="fixed font-medium z-50 w-full top-0">
-      {/* Barre principale */}
-      <div className="flex items-center justify-between px-3 md:px-32 py-3 bg-black text-white">
-        {/* Logo desktop */}
-        <div className="hidden md:block">
-          <Link href="/">
-            <Image
-              src="/vanity_corp_Icon_color.svg"
-              width={35}
-              height={35}
-              alt="Vanity Corp Logo"
-            />
-          </Link>
-        </div>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 font-body sm:px-6 sm:pt-4">
+      <nav
+        aria-label="Navigation principale"
+        className="relative mx-auto max-w-[1240px] rounded-card border border-white/10 bg-dark-surface/60 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+      >
+        {/* Subtle top highlight for the glass edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+        />
 
-        {/* Liens centraux desktop */}
-        <div className="hidden md:flex items-center gap-6">
-          {/* Méga-menu Services */}
-          <div
-            className="relative"
-            onMouseEnter={openMega}
-            onMouseLeave={() => scheduleCloseMega(180)}
+        <div className="flex h-16 items-center justify-between gap-4 pl-6 pr-3 lg:h-[72px] lg:pl-8">
+          {/* Logo */}
+          <Link
+            href="/"
+            aria-label="Vanity Corp — Accueil"
+            className="shrink-0 font-display text-[26px] font-bold tracking-tight text-dark-on-surface"
           >
-            <button
-              aria-expanded={megaOpen}
-              className="flex items-center gap-2 px-4 py-2 hover:bg-gray-800 rounded-md"
-            >
-              <span>Services</span>
-              <ChevronDown size={16} />
-            </button>
+            Vanity<span className="text-brand-glow">.</span>
+          </Link>
 
-            {/* Panneau du méga-menu */}
+          {/* Desktop links */}
+          <div className="hidden items-center gap-1 lg:flex">
             <div
-              className={`${basePanelStyles} ${megaOpen ? visible : hidden}`}
-              style={panelStyle}
-              onMouseEnter={openMega}
-              onMouseLeave={() => scheduleCloseMega(180)}
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={openExpertise}
+              onMouseLeave={scheduleClose}
             >
-              <div className="flex flex-col lg:flex-row gap-6 items-start z-50">
-                {/* Premier service mis en avant (studio) – toujours actif */}
-                <div className="hidden lg:flex items-center justify-center">
-                  <div className="w-fit">
-                    <Link href={SERVICES[0].link}>
-                      <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg bg-gray-900">
-                        <Image
-                          src={SERVICES[0].image}
-                          alt={SERVICES[0].title}
-                          width={220}
-                          height={120}
-                          className="object-contain w-full h-full"
-                        />
-                      </div>
-                    </Link>
-                    <div className="mt-4 text-center">
-                      <Link
-                        href={
-                          isHomPage ? `#${SERVICES[0].link}` : SERVICES[0].link
-                        }
-                      >
-                        <h3 className="text-lg font-bold uppercase tracking-wider">
-                          {SERVICES[0].title}
-                        </h3>
-                      </Link>
-                      <Link
-                        className="inline-block mt-3 text-lg rounded-full px-3 py-1 bg-white text-black font-medium"
-                        href="/studio-de-tournage/#reservation"
-                      >
-                        Réserver le studio
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Grille des autres services (avec désactivation) */}
-                <div className="flex-1 grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 xl:grid-cols-1 gap-6 items-start w-fit">
-                  {SERVICES.slice(1, 5).map((s) => {
-                    const isDisabled = DISABLED_SERVICE_IDS.includes(s.link);
-                    if (isDisabled) {
-                      return (
-                        <div
-                          key={s.title}
-                          className="group block rounded-xl p-4 bg-black/50 border border-gray-800 opacity-60 grayscale cursor-not-allowed relative hover:border-gray-600 transition-colors"
-                        >
-                          <div className="flex items-start gap-3">
-                            <div className="flex-shrink-0 w-32 h-32 rounded-lg overflow-hidden bg-gray-900">
-                              <Image
-                                src={s.image}
-                                alt={s.title}
-                                width={200}
-                                height={200}
-                                className="object-contain w-32 h-32"
-                              />
-                            </div>
-                            <div className="flex-1 h-full flex flex-col justify-center">
-                              <h3 className="text-base tracking-wider font-semibold text-gray-400">
-                                {s.title}
-                              </h3>
-                              <p className="mt-2 text-sm text-gray-500">
-                                {s.description}
-                              </p>
-                            </div>
-                          </div>
-                          {/* Overlay au survol */}
-                          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-xl">
-                            <span className="text-white text-sm font-semibold px-3 py-1 border border-white/30 rounded-lg bg-black/40">
-                              En cours de création
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    }
-                    // Service actif
-                    return (
-                      <Link
-                        key={s.title}
-                        href={isHomPage ? `#${s.link}` : s.link}
-                        className="group block rounded-xl p-4 bg-black/50 border border-gray-800 hover:bg-white/5 transition-colors shadow-md hover:shadow-xl"
-                      >
-                        <div className="flex items-start gap-3">
-                          <div className="flex-shrink-0 w-32 h-32 rounded-lg overflow-hidden bg-gray-900">
-                            <Image
-                              src={s.image}
-                              alt={s.title}
-                              width={200}
-                              height={200}
-                              className="object-cover w-32 h-32"
-                            />
-                          </div>
-                          <div className="flex-1 h-full flex flex-col justify-center">
-                            <h3 className="text-base tracking-wider font-semibold">
-                              {s.title}
-                            </h3>
-                            <p className="mt-2 text-sm text-gray-300">
-                              {s.description}
-                            </p>
-                          </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Pied du méga-menu */}
-              <div className="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between gap-4">
-                <div className="text-sm text-gray-300">
-                  Vous ne trouvez pas ce que vous cherchez ?
-                </div>
-                <div className="flex items-center gap-3">
-                  <Link href="/estimation" className="text-sm hover:underline">
-                    Estimation gratuite
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <Link
-            href="/realisations"
-            className="px-4 py-2 hover:bg-gray-800 rounded-md"
-          >
-            Portfolio
-          </Link>
-          <Link
-            href="/studio-de-tournage#pricing"
-            className="px-4 py-2 hover:bg-gray-800 rounded-md"
-          >
-            Nos tarifs
-          </Link>
-          {hasArticles && (
-            <Link href="/blog" className="px-4 py-2 hover:bg-gray-800 rounded-md">
-              Actualités
-            </Link>
-          )}
-          <ContactModal variant={"ghost"} className="bg-none text-base">
-            Contactez-nous
-          </ContactModal>
-        </div>
-
-        {/* Bouton Estimation à droite */}
-        <div className="hidden md:block">
-          <Button className="rounded-full uppercase text-base py-1 px-4">
-            <Link href="/estimation">Estimation gratuite</Link>
-          </Button>
-        </div>
-
-        {/* En-tête mobile */}
-        <div className="md:hidden flex items-center w-full justify-between gap-2">
-          <div>
-            <Link href="/">
-              <Image
-                src="/vanity_corp_Icon_color.svg"
-                width={35}
-                height={35}
-                alt="Vanity Corp Logo"
-              />
-            </Link>
-          </div>
-          <Link href="/estimation">
-            <Button className="rounded-full uppercase text-[10px] py-0 px-2">
-              Estimation
-            </Button>
-          </Link>
-          <button
-            className="focus:outline-none"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-          >
-            {isOpen ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Menu déroulant mobile */}
-      {isOpen && (
-        <div className="md:hidden bg-black border-t border-gray-800">
-          <div className="px-4 py-3">
-            <button
-              onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-md hover:bg-gray-900"
-            >
-              <span>Services</span>
-              <ChevronDown
-                size={16}
-                className={`${
-                  mobileServicesOpen ? "rotate-180" : ""
-                } transition-transform`}
-              />
-            </button>
-
-            {mobileServicesOpen && (
-              <div className="mt-2 space-y-2">
-                {SERVICES.map((s) => {
-                  const isDisabled = DISABLED_SERVICE_IDS.includes(s.link);
-                  if (isDisabled) {
-                    return (
-                      <div
-                        key={s.title}
-                        className="border border-gray-800 rounded-md overflow-hidden opacity-60 grayscale cursor-not-allowed relative"
-                      >
-                        <div className="flex items-center gap-3 px-3 py-2">
-                          <div className="w-12 h-12 flex-shrink-0 rounded-md overflow-hidden">
-                            <Image
-                              src={s.image}
-                              alt={s.title}
-                              width={48}
-                              height={48}
-                              className="object-cover w-12 h-12"
-                            />
-                          </div>
-                          <div className="flex-1">
-                            <div className="text-sm font-semibold text-gray-400">
-                              {s.title}
-                            </div>
-                            <div className="text-xs text-gray-500">
-                              {s.description}
-                            </div>
-                          </div>
-                          <span className="text-[10px] uppercase bg-gray-700 text-gray-300 px-2 py-0.5 rounded-full">
-                            Bientôt
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  }
-                  return (
-                    <Link
-                      key={s.title}
-                      href={`/${s.link}`}
-                      className="border border-gray-800 rounded-md overflow-hidden block hover:bg-gray-900"
-                    >
-                      <div className="flex items-center gap-3 px-3 py-2">
-                        <div className="w-12 h-12 flex-shrink-0 rounded-md overflow-hidden">
-                          <Image
-                            src={s.image}
-                            alt={s.title}
-                            width={48}
-                            height={48}
-                            className="object-cover w-12 h-12"
-                          />
-                        </div>
-                        <div className="flex-1">
-                          <div className="text-sm font-semibold">{s.title}</div>
-                          <div className="text-xs text-gray-300">
-                            {s.description}
-                          </div>
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-
-            <div className="mt-3">
-              <ContactModal variant="ghost" className="bg-none">
-                <Button className="w-full rounded-full uppercase py-2">
-                  Contact
-                </Button>
-              </ContactModal>
-            </div>
-
-            <Link
-              href="/realisations"
-              className="block mt-3 px-3 py-2 hover:bg-gray-900 rounded-md"
-            >
-              Portfolio
-            </Link>
-            {hasArticles && (
-              <Link
-                href="/blog"
-                className="block mt-1 px-3 py-2 hover:bg-gray-900 rounded-md"
+              <button
+                type="button"
+                aria-expanded={expertiseOpen}
+                aria-controls="expertise-menu"
+                onClick={() => setExpertiseOpen((v) => !v)}
+                className={cn(
+                  linkBase,
+                  "inline-flex items-center gap-1.5 border",
+                  expertiseOpen || expertiseActive
+                    ? "border-brand-glow/80 bg-brand-violet/10 text-dark-on-surface shadow-[0_0_24px_rgba(168,85,247,0.25)]"
+                    : "border-transparent text-dark-on-surface hover:bg-white/5",
+                )}
               >
-                Actualités
+                Expertise
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn(
+                    "h-4 w-4 transition-transform duration-state-change",
+                    expertiseOpen && "rotate-180",
+                  )}
+                />
+              </button>
+
+              <div
+                id="expertise-menu"
+                className={cn(
+                  "absolute left-0 top-full w-[300px] pt-3 transition-all duration-surface-enter ease-surface-enter",
+                  expertiseOpen
+                    ? "pointer-events-auto translate-y-0 opacity-100"
+                    : "pointer-events-none -translate-y-1 opacity-0",
+                )}
+              >
+                <ul className="flex flex-col gap-1 rounded-card border border-white/10 bg-dark-surface-container-low/90 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl">
+                  {EXPERTISE_LINKS.map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        tabIndex={expertiseOpen ? 0 : -1}
+                        className={cn(
+                          "block rounded-xl px-4 py-3 text-label-lg transition-colors duration-state-change",
+                          isActive(l.href)
+                            ? "bg-brand-violet/20 text-dark-on-surface"
+                            : "text-dark-on-surface-variant hover:bg-white/5 hover:text-dark-on-surface",
+                        )}
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className={cn(
+                  linkBase,
+                  isActive(l.href)
+                    ? "bg-white/10 text-dark-on-surface"
+                    : "text-dark-on-surface hover:bg-white/5",
+                )}
+              >
+                {l.label}
               </Link>
-            )}
+            ))}
+          </div>
+
+          {/* CTA + mobile toggle */}
+          <div className="flex items-center gap-2">
+            <Link
+              href={PRIMARY_CTA.href}
+              className="hidden items-center gap-2 rounded-2xl bg-dark-inverse-surface px-5 py-3 text-label-lg text-dark-inverse-on-surface transition-transform duration-state-change ease-state-change hover:scale-[1.02] sm:inline-flex"
+            >
+              {PRIMARY_CTA.label}
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-dark-on-surface lg:hidden"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
-      )}
-    </nav>
+
+        {/* Mobile menu — expands inside the same glass container */}
+        <div
+          id="mobile-menu"
+          className={cn(
+            "grid overflow-hidden transition-[grid-template-rows] duration-surface-enter ease-surface-enter lg:hidden",
+            mobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          )}
+        >
+          <div className="min-h-0">
+            <div className="flex flex-col gap-1 border-t border-white/10 px-3 pb-4 pt-3">
+              <button
+                type="button"
+                onClick={() => setMobileExpertiseOpen((v) => !v)}
+                aria-expanded={mobileExpertiseOpen}
+                className="flex items-center justify-between rounded-xl px-4 py-3 text-label-lg text-dark-on-surface hover:bg-white/5"
+              >
+                Expertise
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn(
+                    "h-4 w-4 transition-transform duration-state-change",
+                    mobileExpertiseOpen && "rotate-180",
+                  )}
+                />
+              </button>
+              {mobileExpertiseOpen && (
+                <ul className="ml-4 flex flex-col gap-1 border-l border-brand-violet/40 pl-2">
+                  {EXPERTISE_LINKS.map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block rounded-xl px-4 py-2.5 text-label-lg text-dark-on-surface-variant hover:bg-white/5 hover:text-dark-on-surface"
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {links.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl px-4 py-3 text-label-lg",
+                    isActive(l.href)
+                      ? "bg-brand-violet/20 text-dark-on-surface"
+                      : "text-dark-on-surface hover:bg-white/5",
+                  )}
+                >
+                  {l.label}
+                </Link>
+              ))}
+              <Link
+                href={PRIMARY_CTA.href}
+                onClick={() => setMobileOpen(false)}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl bg-dark-inverse-surface px-5 py-3 text-label-lg text-dark-inverse-on-surface"
+              >
+                {PRIMARY_CTA.label}
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
   );
 }
