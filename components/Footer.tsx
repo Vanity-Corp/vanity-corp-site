@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Instagram, Linkedin } from "lucide-react";
 import { useHasArticles } from "@/lib/articles-context";
@@ -55,8 +56,14 @@ export function Footer() {
     <footer className="relative w-full border-t border-white/10 bg-dark-surface-container-lowest/85 font-body text-dark-on-surface backdrop-blur-2xl">
       <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(5,1fr)] lg:gap-8">
         <div className="flex flex-col gap-3 sm:col-span-2 lg:col-span-1">
-          <Link href="/" className="font-display text-[24px] font-bold tracking-tight">
-            Vanity Corp<span className="text-brand-glow">.</span>
+          <Link href="/" aria-label="Vanity Corp — Accueil" className="w-fit">
+            <Image
+              src="/vanity_corp_Icon_color.svg"
+              alt="Vanity Corp"
+              width={56}
+              height={48}
+              className="h-12 w-auto"
+            />
           </Link>
           <p className="max-w-xs text-body-md text-dark-on-surface-variant">
             Agence de communication &amp; production audiovisuelle à Massy, Essonne (91),

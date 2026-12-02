@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
@@ -93,9 +94,16 @@ export default function Navbar({
           <Link
             href="/"
             aria-label="Vanity Corp — Accueil"
-            className="shrink-0 font-display text-[26px] font-bold tracking-tight text-dark-on-surface"
+            className="shrink-0"
           >
-            Vanity<span className="text-brand-glow">.</span>
+            <Image
+              src="/vanity_corp_logo.svg"
+              alt="Vanity Corp"
+              width={155}
+              height={32}
+              priority
+              className="h-8 w-auto lg:h-10"
+            />
           </Link>
 
           {/* Desktop links */}
