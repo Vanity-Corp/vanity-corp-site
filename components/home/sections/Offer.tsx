@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
-  CalendarDays,
   Clapperboard,
   Images,
   Megaphone,
@@ -17,6 +16,8 @@ import {
 
 import { ROUTES } from "@/lib/site-nav";
 import { CASES, HUB_FEATURES, METHOD_STEPS } from "../content";
+import { GlowCard } from "../fx/GlowCard";
+import { HubLaptop } from "../fx/HubLaptop";
 import { Accent, Container, Eyebrow, PillLink, SectionTitle, glass } from "../primitives";
 
 const STEP_ICONS = [Network, Video, Images, Send, BarChart3];
@@ -25,7 +26,7 @@ export function Method() {
   return (
     <section className="py-16 lg:py-20">
       <Container>
-        <div className="mx-auto mb-12 flex max-w-2xl flex-col gap-3 text-center">
+        <div data-reveal className="mx-auto mb-12 flex max-w-2xl flex-col gap-3 text-center">
           <Eyebrow>Notre méthode</Eyebrow>
           <SectionTitle>
             Un accompagnement de A à Z
@@ -38,15 +39,31 @@ export function Method() {
           {METHOD_STEPS.map((step, i) => {
             const Icon = STEP_ICONS[i];
             return (
-              <li key={step.title} className="relative">
-                <article className={`flex h-full flex-col items-center gap-3 rounded-card p-5 text-center ${glass}`}>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-violet/40 bg-brand-violet/20 text-dark-primary">
+              <li key={step.title} data-reveal className="relative">
+                <article
+                  className={`group relative flex h-full flex-col items-center gap-3 overflow-hidden rounded-card p-5 text-center transition-all duration-surface-enter ease-surface-enter hover:-translate-y-2 hover:border-brand-glow/60 hover:shadow-[0_20px_50px_-18px_rgba(168,85,247,0.6)] ${glass}`}
+                >
+                  {/* Violet wash rising from the bottom */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 translate-y-full bg-gradient-to-t from-brand-violet/35 via-brand-violet/10 to-transparent transition-transform duration-500 ease-surface-enter group-hover:translate-y-0"
+                  />
+                  {/* Big step number watermark */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-2 -top-4 font-display text-[88px] leading-none text-white/[0.04] transition-all duration-500 group-hover:-translate-x-2 group-hover:translate-y-2 group-hover:text-brand-glow/20"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-brand-violet/40 bg-brand-violet/20 text-dark-primary transition-all duration-500 ease-surface-enter group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:border-brand-glow group-hover:bg-brand-violet group-hover:text-white group-hover:shadow-[0_0_24px_rgba(168,85,247,0.7)]">
                     <Icon aria-hidden="true" className="h-5 w-5" />
                   </div>
-                  <h3 className="font-display text-headline-sm text-dark-on-surface">
+                  <h3 className="relative font-display text-headline-sm text-dark-on-surface">
                     {String(i + 1).padStart(2, "0")}. {step.title}
                   </h3>
-                  <p className="font-body text-body-md text-dark-on-surface-variant">{step.text}</p>
+                  <p className="relative font-body text-body-md text-dark-on-surface-variant transition-colors duration-500 group-hover:text-dark-on-surface">
+                    {step.text}
+                  </p>
                 </article>
                 {i < METHOD_STEPS.length - 1 && (
                   <ArrowRight
@@ -97,19 +114,23 @@ export function Expertises() {
   return (
     <section className="py-16 lg:py-20">
       <Container>
-        <div className="mx-auto mb-12 flex max-w-2xl flex-col gap-3 text-center">
+        <div data-reveal className="mx-auto mb-12 flex max-w-2xl flex-col gap-3 text-center">
           <Eyebrow>Nos expertises</Eyebrow>
           <SectionTitle>Trois façons de travailler avec Vanity.</SectionTitle>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {EXPERTISES.map(({ icon: Icon, ...e }) => (
-            <article
-              key={e.title}
-              className={`flex flex-col overflow-hidden rounded-panel transition-colors duration-state-change hover:border-brand-glow/50 ${glass}`}
-            >
-              <div className="relative h-44 w-full">
-                <Image src={e.image} alt={e.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
+            <GlowCard key={e.title} className="rounded-panel">
+            <article data-reveal className={`flex h-full flex-col overflow-hidden rounded-panel ${glass}`}>
+              <div className="relative h-44 w-full overflow-hidden">
+                <Image
+                  src={e.image}
+                  alt={e.alt}
+                  fill
+                  sizes="(min-width: 768px) 400px, 100vw"
+                  className="object-cover transition-transform duration-700 ease-surface-enter group-hover/glow:scale-105"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark-surface-container-low/80 to-transparent" />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-6">
@@ -127,6 +148,7 @@ export function Expertises() {
                 </div>
               </div>
             </article>
+            </GlowCard>
           ))}
         </div>
       </Container>
@@ -138,7 +160,7 @@ export function CaseStudies() {
   return (
     <section className="py-16 lg:py-20">
       <Container className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="flex flex-col justify-between gap-6 lg:col-span-3">
+        <div data-reveal className="flex flex-col justify-between gap-6 lg:col-span-3">
           <div className="flex flex-col gap-3">
             <Eyebrow>Réalisations &amp; cas clients</Eyebrow>
             <SectionTitle>La preuve par le terrain.</SectionTitle>
@@ -156,6 +178,7 @@ export function CaseStudies() {
           {CASES.map((c) => (
             <Link
               key={c.name}
+              data-reveal
               href={ROUTES.realisations}
               className={`group flex flex-col overflow-hidden rounded-panel transition-colors duration-state-change hover:border-brand-glow/60 ${glass}`}
             >
@@ -200,61 +223,45 @@ export function VanityHub() {
   return (
     <section className="py-8">
       <Container>
-        <div className={`relative overflow-hidden rounded-panel p-6 lg:p-10 ${glass}`}>
-          <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-brand-violet/30 blur-3xl" />
-          <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            {/* Illustrative UI preview (decorative) */}
-            <div aria-hidden="true" className="flex flex-col gap-3 rounded-card border border-white/10 bg-dark-surface-container-lowest/80 p-4 lg:col-span-5">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <span className="font-display text-label-lg text-dark-on-surface">
-                  Vanity Hub<span className="text-brand-glow">.</span>
-                </span>
-                <span className="rounded-full border border-brand-violet/40 bg-brand-violet/25 px-2.5 py-0.5 font-body text-label-md text-dark-primary">
-                  Réseau actif
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  ["Planning", "w-full", "w-2/3"],
-                  ["Tournages", "w-4/5", "w-1/2"],
-                  ["Validations", "w-3/4", "w-full"],
-                ].map(([label, a, b]) => (
-                  <div key={label} className="flex flex-col gap-1.5 rounded-xl bg-dark-surface-container/70 p-2.5">
-                    <span className="font-body text-label-md text-dark-outline">{label}</span>
-                    <div className={`h-2 rounded-full bg-brand-violet/70 ${a}`} />
-                    <div className={`h-2 rounded-full bg-white/10 ${b}`} />
-                  </div>
-                ))}
-              </div>
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-dark-surface-container/60 p-3">
-                <span className="flex items-center gap-2.5 font-body text-body-md text-dark-on-surface">
-                  <CalendarDays className="h-4 w-4 text-dark-primary" />
-                  Déclinaisons par établissement
-                </span>
-                <span className="font-body text-label-md text-dark-primary">Prêt</span>
-              </div>
-            </div>
+        <div
+          data-reveal="scale"
+          className="relative overflow-hidden rounded-panel border border-brand-glow/30 bg-gradient-to-r from-[#2a0f4f] via-[#4c1d95]/70 to-dark-surface-container-low p-6 lg:p-10"
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-glow/40 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-1/3 h-72 w-72 rounded-full bg-fuchsia-600/20 blur-3xl" />
 
-            <div className="flex flex-col gap-3 lg:col-span-4">
-              <Eyebrow>Vanity Hub</Eyebrow>
-              <h2 className="text-balance font-display text-headline-md text-dark-on-surface">
-                Pilotez toute votre communication depuis un seul espace.
-              </h2>
-              <p className="font-body text-body-md text-dark-on-surface-variant">
-                Calendrier éditorial, tournages, briefs, contenus, validations et demandes : Vanity Hub centralise
-                le suivi de votre communication multi-établissements pour gagner en visibilité, en réactivité et en
-                coordination.
+          <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <HubLaptop />
+              <p className="mt-2 text-center font-body text-label-md text-violet-200/80">
+                Démo interactive, données fictives : cliquez dans l’écran pour explorer.
               </p>
             </div>
 
-            <ul className="flex flex-col gap-2.5 lg:col-span-3">
-              {HUB_FEATURES.map((f) => (
-                <li key={f} className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-dark-surface-container/60 px-3.5 py-2.5">
-                  <SquareCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-dark-primary" />
-                  <span className="font-body text-label-lg text-dark-on-surface">{f}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col gap-5 lg:col-span-5">
+              <div className="flex flex-col gap-3">
+                <Eyebrow>Vanity Hub</Eyebrow>
+                <h2 className="text-balance font-display text-headline-md text-dark-on-surface">
+                  Pilotez toute votre communication depuis un seul espace.
+                </h2>
+                <p className="font-body text-body-md text-dark-on-surface-variant">
+                  Calendrier éditorial, tournages, briefs, contenus, validations et demandes : Vanity Hub
+                  centralise le suivi de votre communication multi-établissements pour gagner en visibilité, en
+                  réactivité et en coordination.
+                </p>
+              </div>
+              <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {HUB_FEATURES.map((f) => (
+                  <li
+                    key={f}
+                    className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-dark-surface/40 px-3.5 py-2.5 backdrop-blur-md"
+                  >
+                    <SquareCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-glow" />
+                    <span className="font-body text-label-lg text-dark-on-surface">{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </Container>

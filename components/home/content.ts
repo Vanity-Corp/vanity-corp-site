@@ -11,7 +11,34 @@ export const HERO = {
   keywords: ["Stratégie", "Social Media", "Production vidéo", "Photo", "Motion Design", "Campagnes"],
 };
 
-export const CLIENTS = ["BattleKart", "LIFE", "Avekapeti", "Angus Grill", "Kumru", "Leymoon", "Oncle Billy"];
+// Client logos (public/brands). Shown in the auto-scrolling strip.
+export const CLIENT_LOGOS: { name: string; src: string }[] = [
+  { name: "LIFE", src: "/brands/Life.webp" },
+  { name: "Avekapeti", src: "/brands/Avekapeti.webp" },
+  { name: "Marionnaud", src: "/brands/Marionnaud.webp" },
+  { name: "Fraikin", src: "/brands/Fraikin.webp" },
+  { name: "École Ducasse", src: "/brands/Ecole Ducasse.webp" },
+  { name: "Elektra Records", src: "/brands/Elektra.webp" },
+  { name: "Wizbii", src: "/brands/Wizbii.webp" },
+  { name: "Interfimo", src: "/brands/Interfimo.webp" },
+  { name: "Fally Ipupa", src: "/brands/Fally Ipupa.webp" },
+  { name: "Final Fantasy XIV", src: "/brands/Final Fantasy 14.webp" },
+  { name: "CMI France", src: "/brands/CMI FRANCE.webp" },
+  { name: "Arca Group Energy", src: "/brands/Arca-group-energy.webp" },
+  { name: "Hawaya", src: "/brands/Hawaya.webp" },
+  { name: "Cloud B", src: "/brands/Cloud B .webp" },
+  { name: "Baby To Love", src: "/brands/Baby To love.webp" },
+  { name: "BTL Diffusion", src: "/brands/BTL DIFFUSION.webp" },
+  { name: "Little Big Friends", src: "/brands/Little Big Friends.webp" },
+  { name: "CMDA", src: "/brands/CMDA.webp" },
+  { name: "Le Business Club", src: "/brands/Business club.webp" },
+  { name: "Douceur & Élégance", src: "/brands/Douceur et Elegance.webp" },
+  { name: "Karakter Architects", src: "/brands/Karakter Arichtect.webp" },
+  { name: "Legal Euro Corporate", src: "/brands/Legal Euro Corp.webp" },
+  { name: "OSS Serrurerie", src: "/brands/OSS SERRURIE.webp" },
+  { name: "Piatto", src: "/brands/piatto.webp" },
+  { name: "Soussana", src: "/brands/Soussana.webp" },
+];
 
 export const METHOD_STEPS = [
   { title: "Centraliser", text: "Priorités du siège, briefs, calendrier éditorial et validations." },

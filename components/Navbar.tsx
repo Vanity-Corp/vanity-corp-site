@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { GlassShine } from "@/components/GlassShine";
 import {
   EXPERTISE_LINKS,
   MAIN_LINKS,
@@ -38,6 +39,7 @@ export default function Navbar({
   const isActive = (href: string) =>
     !href.includes("#") && href !== "/" && pathname.startsWith(href);
   const expertiseActive = EXPERTISE_LINKS.some((l) => isActive(l.href));
+  const [featured, ...others] = EXPERTISE_LINKS;
 
   // Close every menu on navigation.
   useEffect(() => {
@@ -81,15 +83,11 @@ export default function Navbar({
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 font-body sm:px-6 sm:pt-4">
       <nav
         aria-label="Navigation principale"
-        className="relative mx-auto max-w-[1240px] rounded-card border border-white/10 bg-dark-surface/60 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+        className="relative mx-auto max-w-[1240px] rounded-card border border-white/[0.18] bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.06),0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150"
       >
-        {/* Subtle top highlight for the glass edge */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
-        />
+        <GlassShine />
 
-        <div className="flex h-16 items-center justify-between gap-4 pl-6 pr-3 lg:h-[72px] lg:pl-8">
+        <div className="relative flex h-16 items-center justify-between gap-4 pl-6 pr-3 lg:h-[72px] lg:pl-8">
           {/* Logo */}
           <Link
             href="/"
@@ -137,33 +135,94 @@ export default function Navbar({
                 />
               </button>
 
+              {/* Mega menu — previous layout: featured expertise on the left,
+                  the other expertises as cards on the right, footer strip below. */}
               <div
                 id="expertise-menu"
                 className={cn(
-                  "absolute left-0 top-full w-[300px] pt-3 transition-all duration-surface-enter ease-surface-enter",
+                  "absolute left-0 top-full w-max pt-3 transition-all duration-surface-enter ease-surface-enter",
                   expertiseOpen
-                    ? "pointer-events-auto translate-y-0 opacity-100"
-                    : "pointer-events-none -translate-y-1 opacity-0",
+                    ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+                    : "pointer-events-none translate-y-2 scale-[0.98] opacity-0",
                 )}
               >
-                <ul className="flex flex-col gap-1 rounded-card border border-white/10 bg-dark-surface-container-low/90 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl">
-                  {EXPERTISE_LINKS.map((l) => (
-                    <li key={l.href}>
-                      <Link
-                        href={l.href}
-                        tabIndex={expertiseOpen ? 0 : -1}
-                        className={cn(
-                          "block rounded-xl px-4 py-3 text-label-lg transition-colors duration-state-change",
-                          isActive(l.href)
-                            ? "bg-brand-violet/20 text-dark-on-surface"
-                            : "text-dark-on-surface-variant hover:bg-white/5 hover:text-dark-on-surface",
-                        )}
-                      >
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <div className="rounded-panel border border-white/10 bg-dark-surface-container-low p-5 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl">
+                  <div className="flex items-stretch gap-5">
+                    {/* Featured expertise */}
+                    <Link
+                      href={featured.href}
+                      tabIndex={expertiseOpen ? 0 : -1}
+                      className="group flex w-[230px] flex-col items-center rounded-card border border-white/10 bg-gradient-to-b from-brand-violet/25 to-transparent p-4 text-center transition-colors duration-state-change hover:border-brand-glow/60"
+                    >
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-dark-surface/60">
+                        <Image
+                          src={featured.image}
+                          alt=""
+                          fill
+                          sizes="200px"
+                          className="object-contain p-2 transition-transform duration-surface-enter group-hover:scale-105"
+                        />
+                      </div>
+                      <span className="mt-4 font-display text-title-lg uppercase tracking-wide text-dark-on-surface">
+                        {featured.label}
+                      </span>
+                      <span className="mt-1 text-body-md text-dark-on-surface-variant">
+                        {featured.description}
+                      </span>
+                      <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-dark-inverse-surface px-4 py-1.5 text-label-lg text-dark-inverse-on-surface">
+                        Découvrir
+                        <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                      </span>
+                    </Link>
+
+                    {/* Other expertises */}
+                    <ul className="flex w-[340px] flex-col gap-3">
+                      {others.map((l) => (
+                        <li key={l.href} className="flex-1">
+                          <Link
+                            href={l.href}
+                            tabIndex={expertiseOpen ? 0 : -1}
+                            className={cn(
+                              "group flex h-full items-center gap-4 rounded-card border p-3 transition-colors duration-state-change",
+                              isActive(l.href)
+                                ? "border-brand-glow/60 bg-brand-violet/15"
+                                : "border-white/10 bg-dark-surface/40 hover:border-brand-glow/40 hover:bg-white/5",
+                            )}
+                          >
+                            <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-dark-surface/60">
+                              <Image
+                                src={l.image}
+                                alt=""
+                                fill
+                                sizes="96px"
+                                className="object-contain p-1.5 transition-transform duration-surface-enter group-hover:scale-110"
+                              />
+                            </div>
+                            <div className="flex flex-col gap-1.5">
+                              <span className="font-body text-title-lg text-dark-on-surface">{l.label}</span>
+                              <span className="text-body-md text-dark-on-surface-variant">{l.description}</span>
+                            </div>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Footer strip */}
+                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
+                    <span className="text-body-md text-dark-on-surface-variant">
+                      Vous ne trouvez pas ce que vous cherchez ?
+                    </span>
+                    <Link
+                      href={PRIMARY_CTA.href}
+                      tabIndex={expertiseOpen ? 0 : -1}
+                      className="inline-flex items-center gap-1.5 text-label-lg text-dark-primary hover:underline"
+                    >
+                      Parler de votre projet
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -210,7 +269,7 @@ export default function Navbar({
         <div
           id="mobile-menu"
           className={cn(
-            "grid overflow-hidden transition-[grid-template-rows] duration-surface-enter ease-surface-enter lg:hidden",
+            "relative grid overflow-hidden transition-[grid-template-rows] duration-surface-enter ease-surface-enter lg:hidden",
             mobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
           )}
         >

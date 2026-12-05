@@ -1,7 +1,9 @@
-// Redesigned home page ("Studio Glass"). Server component: only the Navbar is
-// interactive, the FAQ uses native <details>.
+// Redesigned home page ("Studio Glass"). Server component; the interactive
+// pieces (GSAP scroll choreography, tilt cards, glow cards, FAQ, Hub laptop)
+// are small client islands under ./fx.
 import { Footer } from "@/components/Footer";
 import { CONTACT, SOCIALS } from "@/lib/site-nav";
+import { ScrollFx } from "./fx/ScrollFx";
 import { FAQ, STATS, TEAM_FALLBACK, type TeamMember } from "./content";
 import { ClientsStrip, Hero, MultiSite } from "./sections/Intro";
 import { CaseStudies, Expertises, Method, VanityHub } from "./sections/Offer";
@@ -53,6 +55,7 @@ export default function HomePage({ team }: { team?: TeamMember[] }) {
         <div className="absolute -right-32 top-[60%] h-[520px] w-[520px] rounded-full bg-brand-glow/10 blur-3xl" />
       </div>
 
+      <ScrollFx>
       <main className="relative">
         <Hero />
         <ClientsStrip />
@@ -68,6 +71,7 @@ export default function HomePage({ team }: { team?: TeamMember[] }) {
         <FinalCta />
         <LocalSeo />
       </main>
+      </ScrollFx>
 
       <Footer />
     </div>

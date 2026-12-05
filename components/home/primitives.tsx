@@ -62,19 +62,5 @@ export function PillLink({
   );
 }
 
-/** Accent text with the hand-drawn violet underline from the mockup. */
-export function Accent({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="relative whitespace-nowrap italic text-dark-primary">
-      {children}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 200 12"
-        preserveAspectRatio="none"
-        className="absolute -bottom-1.5 left-0 h-2.5 w-full text-brand-glow"
-      >
-        <path d="M2 9 C 50 3, 120 2, 198 6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-      </svg>
-    </span>
-  );
-}
+/** Accent text with the animated hand-drawn underline (client component). */
+export { Accent } from "./fx/Accent";

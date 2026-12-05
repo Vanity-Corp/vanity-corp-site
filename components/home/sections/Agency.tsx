@@ -1,11 +1,12 @@
 // Why Vanity, sectors, about/team, figures + FAQ, final CTA and local SEO block.
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gamepad2, GraduationCap, Layers, Plus, Target, Users, Zap } from "lucide-react";
+import { ArrowRight, Gamepad2, GraduationCap, Layers, Target, Users, Zap } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/lib/site-nav";
 import { FAQ, WHY, type Stat, type TeamMember } from "../content";
+import { FaqAccordion } from "../fx/FaqAccordion";
 import { Container, Eyebrow, PillLink, SectionTitle, glass } from "../primitives";
 
 const WHY_ICONS = [Users, Zap, Layers, Target];
@@ -14,7 +15,7 @@ export function WhyVanity() {
   return (
     <section className="py-10">
       <Container>
-        <div className={`grid grid-cols-1 items-center gap-6 rounded-panel p-6 lg:grid-cols-12 ${glass}`}>
+        <div data-reveal className={`grid grid-cols-1 items-center gap-6 rounded-panel p-6 lg:grid-cols-12 ${glass}`}>
           <h2 className="font-display text-headline-sm text-dark-on-surface lg:col-span-3">Pourquoi choisir Vanity ?</h2>
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
             {WHY.map((w, i) => {
@@ -63,6 +64,7 @@ export function Sectors() {
           {SECTORS.map(({ icon: Icon, ...s }) => (
             <Link
               key={s.title}
+              data-reveal
               href={ROUTES.contact}
               className={`group relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-panel p-6 transition-colors duration-state-change hover:border-brand-glow/60 ${glass}`}
             >
@@ -96,37 +98,69 @@ export function Sectors() {
   );
 }
 
+const ABOUT_ILLUSTRATIONS = [
+  { src: "/newicones/camera.png", label: "Caméra de tournage" },
+  { src: "/newicones/story board.png", label: "Storyboard" },
+  { src: "/newicones/director Chair.png", label: "Chaise de réalisateur" },
+  { src: "/newicones/lighting.png", label: "Projecteur" },
+  { src: "/newicones/microphone.png", label: "Micro" },
+  { src: "/newicones/film reel.png", label: "Bobine de film" },
+];
+
 export function AboutTeam({ team }: { team: TeamMember[] }) {
   return (
     <section id="agence" className="scroll-mt-28 py-12">
       <Container>
-        <div className={`grid grid-cols-1 items-start gap-10 rounded-panel p-6 lg:grid-cols-12 lg:p-10 ${glass}`}>
-          <div className="flex flex-col gap-4 lg:col-span-6">
-            <Eyebrow>À propos</Eyebrow>
-            <SectionTitle>
-              Une équipe créative,
-              <br />
-              stratégique et terrain.
-            </SectionTitle>
-            <p className="text-pretty font-body text-body-lg text-dark-on-surface-variant">
-              Vanity Corp réunit stratégie, gestion de projet, social media et production audiovisuelle pour
-              renforcer les équipes communication qui doivent faire vivre plusieurs établissements.
-            </p>
-            <p className="text-pretty font-body text-body-md text-dark-on-surface-variant">
-              Du brief à la production terrain, jusqu’à la déclinaison et à la diffusion des contenus, notre équipe
-              intervient comme une extension de la vôtre.
-            </p>
-            <ul className="flex flex-wrap gap-2.5 pt-2">
-              {["Stratégie claire", "Production terrain", "Déploiement multi-format"].map((b) => (
-                <li key={b} className="rounded-full border border-white/10 bg-dark-surface-container/80 px-4 py-1.5 font-body text-label-md text-dark-on-surface">
-                  {b}
+        <div data-reveal className={`flex flex-col gap-10 rounded-panel p-6 lg:p-10 ${glass}`}>
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="flex flex-col gap-4 lg:col-span-6">
+              <Eyebrow>À propos</Eyebrow>
+              <SectionTitle>
+                Une équipe créative,
+                <br />
+                stratégique et terrain.
+              </SectionTitle>
+              <p className="text-pretty font-body text-body-lg text-dark-on-surface-variant">
+                Vanity Corp réunit stratégie, gestion de projet, social media et production audiovisuelle pour
+                renforcer les équipes communication qui doivent faire vivre plusieurs établissements.
+              </p>
+              <p className="text-pretty font-body text-body-md text-dark-on-surface-variant">
+                Du brief à la production terrain, jusqu’à la déclinaison et à la diffusion des contenus, notre
+                équipe intervient comme une extension de la vôtre.
+              </p>
+              <ul className="flex flex-wrap gap-2.5 pt-2">
+                {["Stratégie claire", "Production terrain", "Déploiement multi-format"].map((b) => (
+                  <li key={b} className="rounded-full border border-white/10 bg-dark-surface-container/80 px-4 py-1.5 font-body text-label-md text-dark-on-surface">
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 3D production illustrations */}
+            <ul aria-hidden="true" className="grid grid-cols-3 gap-3 sm:gap-4 lg:col-span-6">
+              {ABOUT_ILLUSTRATIONS.map((it, i) => (
+                <li
+                  key={it.src}
+                  className="group relative aspect-square overflow-hidden rounded-card border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.01] transition-all duration-500 ease-surface-enter hover:-translate-y-1 hover:border-brand-glow/50 hover:shadow-[0_18px_40px_-16px_rgba(168,85,247,0.6)]"
+                >
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,rgba(168,85,247,0.25),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  <div className="absolute inset-[14%] animate-float" style={{ animationDelay: `${i * -0.8}s` }}>
+                    <Image
+                      src={it.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 180px, 30vw"
+                      className="object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-surface-enter group-hover:-rotate-6 group-hover:scale-110"
+                    />
+                  </div>
                 </li>
               ))}
             </ul>
           </div>
 
           {team.length > 0 && (
-            <div className="flex flex-col gap-4 lg:col-span-6">
+            <div className="flex flex-col gap-4 border-t border-white/10 pt-8">
               <div className="flex flex-col gap-1.5">
                 <Eyebrow>Une équipe dédiée à vos projets</Eyebrow>
                 <h3 className="font-display text-headline-md text-dark-on-surface">Plusieurs métiers. Une seule équipe.</h3>
@@ -134,7 +168,7 @@ export function AboutTeam({ team }: { team: TeamMember[] }) {
                   Stratégie, gestion de projet, tournage, montage, motion design, social media et photographie.
                 </p>
               </div>
-              <ul className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
+              <ul className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3 lg:grid-cols-6">
                 {team.map((m) => (
                   <li key={m.name} className="flex flex-col gap-1 rounded-card border border-white/10 bg-dark-surface-container/70 p-4">
                     <span className="font-body text-title-lg text-dark-on-surface">{m.name}</span>
@@ -170,24 +204,8 @@ export function StatsFaq({ stats }: { stats: Stat[] }) {
         )}
 
         <div className={cn("flex flex-col gap-4", hasStats ? "lg:col-span-7" : "mx-auto w-full max-w-3xl")}>
-          <h2 className="font-display text-headline-md text-dark-on-surface">Questions fréquentes</h2>
-          <div className="flex flex-col gap-3">
-            {FAQ.map((f) => (
-              <details
-                key={f.q}
-                name="faq"
-                className={`group rounded-card transition-colors duration-state-change open:border-brand-glow/50 ${glass}`}
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
-                  <h3 className="font-body text-label-lg text-dark-on-surface">{f.q}</h3>
-                  <Plus aria-hidden="true" className="h-5 w-5 shrink-0 text-dark-primary transition-transform duration-state-change group-open:rotate-45" />
-                </summary>
-                <p className="border-t border-white/10 px-5 pb-4 pt-3 font-body text-body-md text-dark-on-surface-variant">
-                  {f.a}
-                </p>
-              </details>
-            ))}
-          </div>
+          <h2 data-reveal className="font-display text-headline-md text-dark-on-surface">Questions fréquentes</h2>
+          <FaqAccordion items={FAQ} />
         </div>
       </Container>
     </section>
@@ -198,7 +216,7 @@ export function FinalCta() {
   return (
     <section className="py-8">
       <Container>
-        <div className="relative flex flex-col justify-between gap-8 overflow-hidden rounded-panel border border-white/10 p-8 lg:flex-row lg:items-center lg:p-12">
+        <div data-reveal="scale" className="relative flex flex-col justify-between gap-8 overflow-hidden rounded-panel border border-white/10 p-8 lg:flex-row lg:items-center lg:p-12">
           <Image
             src="/img/gallery (4).webp"
             alt=""
@@ -227,7 +245,7 @@ export function LocalSeo() {
   return (
     <section className="py-12 pb-20">
       <Container>
-        <div className={`grid grid-cols-1 items-center gap-8 rounded-panel p-6 lg:grid-cols-12 lg:p-8 ${glass}`}>
+        <div data-reveal className={`grid grid-cols-1 items-center gap-8 rounded-panel p-6 lg:grid-cols-12 lg:p-8 ${glass}`}>
           <div className="relative h-56 overflow-hidden rounded-card lg:col-span-5">
             <Image
               src="/img/Production.webp"

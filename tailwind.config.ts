@@ -151,8 +151,23 @@ const config = {
             opacity: "0",
           },
         },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-6px)" },
+        },
+        "glass-sheen": {
+          "0%, 55%": { transform: "translateX(0) skewX(-20deg)" },
+          "100%": { transform: "translateX(450%) skewX(-20deg)" },
+        },
       },
       animation: {
+        marquee: "marquee var(--marquee-duration, 40s) linear infinite",
+        float: "float 5s ease-in-out infinite",
+        "glass-sheen": "glass-sheen 7s ease-in-out infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "meteor-effect": "meteor 5s linear infinite",

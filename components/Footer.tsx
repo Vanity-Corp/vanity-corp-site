@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Instagram, Linkedin } from "lucide-react";
 import { useHasArticles } from "@/lib/articles-context";
+import { GlassShine } from "@/components/GlassShine";
 import { CONTACT, EXPERTISE_LINKS, ROUTES, SOCIALS, type NavLink } from "@/lib/site-nav";
 
 function TikTokIcon({ className }: { className?: string }) {
@@ -24,9 +25,9 @@ const STUDIO_LINKS: NavLink[] = [
 // Local pages don't exist yet: zones are plain text (no fake local pages, per SEO brief).
 const ZONES = ["Massy (91)", "Essonne", "Île-de-France", "France"];
 
-function Column({ title, children }: { title: string; children: React.ReactNode }) {
+function Column({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className={`flex flex-col gap-4 ${className ?? ""}`}>
       <p className="font-body text-label-lg text-dark-on-surface">{title}</p>
       <ul className="flex flex-col gap-2.5 font-body text-body-md text-dark-on-surface-variant">
         {children}
@@ -53,9 +54,10 @@ export function Footer() {
   const hasArticles = useHasArticles();
 
   return (
-    <footer className="relative w-full border-t border-white/10 bg-dark-surface-container-lowest/85 font-body text-dark-on-surface backdrop-blur-2xl">
-      <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(5,1fr)] lg:gap-8">
-        <div className="flex flex-col gap-3 sm:col-span-2 lg:col-span-1">
+    <footer className="relative w-full rounded-t-[40px] border border-b-0 border-white/[0.18] bg-white/[0.04] font-body text-dark-on-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-2xl backdrop-saturate-150">
+      <GlassShine />
+      <div className="relative mx-auto grid max-w-[1240px] grid-cols-2 gap-x-6 gap-y-10 px-6 py-14 sm:grid-cols-3 lg:grid-cols-[1.4fr_repeat(5,1fr)] lg:gap-8">
+        <div className="col-span-2 flex flex-col gap-3 sm:col-span-3 lg:col-span-1">
           <Link href="/" aria-label="Vanity Corp — Accueil" className="w-fit">
             <Image
               src="/vanity_corp_Icon_color.svg"
@@ -99,7 +101,7 @@ export function Footer() {
           ))}
         </Column>
 
-        <Column title="Contact">
+        <Column title="Contact" className="col-span-2 sm:col-span-1">
           <li>
             <Link href={ROUTES.contact} className="text-dark-primary hover:underline">
               Parler de votre projet
@@ -125,7 +127,7 @@ export function Footer() {
         </Column>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-6 py-5 text-body-md text-dark-outline sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} Vanity Corp. Tous droits réservés.</p>
           <Link href={ROUTES.legal} className="hover:text-dark-on-surface">
