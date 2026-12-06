@@ -90,7 +90,7 @@ export function ClientsStrip() {
           Ils nous font confiance
         </h2>
         <div className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <ul className="flex w-max animate-marquee items-center gap-12 [--marquee-duration:70s] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+          <ul className="flex w-max animate-logo-marquee items-center gap-12 [--marquee-duration:70s] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
             {loop.map((c, i) => (
               <li key={`${c.name}-${i}`} aria-hidden={i >= CLIENT_LOGOS.length || undefined} className="shrink-0">
                 <Image

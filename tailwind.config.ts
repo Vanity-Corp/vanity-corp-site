@@ -151,7 +151,7 @@ const config = {
             opacity: "0",
           },
         },
-        marquee: {
+        "logo-marquee": {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
         },
@@ -165,7 +165,7 @@ const config = {
         },
       },
       animation: {
-        marquee: "marquee var(--marquee-duration, 40s) linear infinite",
+        "logo-marquee": "logo-marquee var(--marquee-duration, 40s) linear infinite",
         float: "float 5s ease-in-out infinite",
         "glass-sheen": "glass-sheen 7s ease-in-out infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
