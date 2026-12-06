@@ -85,27 +85,31 @@ export function ClientsStrip() {
   const loop = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
   return (
     <section aria-labelledby="clients-title" className="border-b border-white/10 bg-dark-surface-container-lowest/70">
-      <Container className="flex flex-col gap-5 py-7 lg:flex-row lg:items-center lg:gap-10">
-        <h2 id="clients-title" className="shrink-0 font-body text-label-lg text-dark-on-surface">
+      {/* Title aligned on the page grid; the logo track runs on to the right edge of the screen. */}
+      <div className="flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:gap-12">
+        <h2
+          id="clients-title"
+          className="shrink-0 whitespace-nowrap px-6 font-display text-headline-sm text-dark-on-surface lg:pl-[max(1.5rem,calc((100%_-_1240px)/2_+_1.5rem))] lg:pr-0 lg:text-headline-md"
+        >
           Ils nous font confiance
         </h2>
-        <div className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <ul className="flex w-max animate-logo-marquee items-center gap-12 [--marquee-duration:70s] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+        <div className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%)]">
+          <ul className="flex w-max animate-logo-marquee items-center gap-16 [--marquee-duration:80s] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
             {loop.map((c, i) => (
               <li key={`${c.name}-${i}`} aria-hidden={i >= CLIENT_LOGOS.length || undefined} className="shrink-0">
                 <Image
                   src={c.src}
                   alt={i < CLIENT_LOGOS.length ? `Logo ${c.name}` : ""}
-                  width={112}
-                  height={56}
+                  width={160}
+                  height={80}
                   loading="eager"
-                  className="h-14 w-28 object-contain opacity-70 grayscale transition duration-state-change hover:opacity-100 hover:grayscale-0"
+                  className="h-20 w-40 object-contain opacity-90 grayscale brightness-150 transition duration-state-change hover:opacity-100 hover:grayscale-0 hover:brightness-100"
                 />
               </li>
             ))}
           </ul>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
