@@ -16,7 +16,7 @@ const SHOWREEL = {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-white/10">
+    <section className="relative flex min-h-svh w-full flex-col justify-center overflow-hidden border-b border-white/10">
       {/* Showreel background */}
       <div className="absolute inset-0">
         <video
@@ -85,15 +85,15 @@ export function ClientsStrip() {
   const loop = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
   return (
     <section aria-labelledby="clients-title" className="border-b border-white/10 bg-dark-surface-container-lowest/70">
-      {/* Title aligned on the page grid; the logo track runs on to the right edge of the screen. */}
-      <div className="flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:gap-12">
+      {/* Title and logo track share the centered page grid, faded on both edges. */}
+      <Container className="flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:gap-12">
         <h2
           id="clients-title"
-          className="shrink-0 whitespace-nowrap px-6 font-display text-headline-sm text-dark-on-surface lg:pl-[max(1.5rem,calc((100%_-_1240px)/2_+_1.5rem))] lg:pr-0 lg:text-headline-md"
+          className="shrink-0 whitespace-nowrap font-display text-headline-sm text-dark-on-surface lg:text-headline-md"
         >
           Ils nous font confiance
         </h2>
-        <div className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%)]">
+        <div className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
           <ul className="flex w-max animate-logo-marquee items-center gap-16 [--marquee-duration:80s] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
             {loop.map((c, i) => (
               <li key={`${c.name}-${i}`} aria-hidden={i >= CLIENT_LOGOS.length || undefined} className="shrink-0">
@@ -109,7 +109,7 @@ export function ClientsStrip() {
             ))}
           </ul>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
