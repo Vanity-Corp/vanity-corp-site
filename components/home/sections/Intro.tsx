@@ -71,7 +71,7 @@ export function Hero() {
             <PillLink
               href={ROUTES.contact}
               mobileIcon={false}
-              className="min-h-10 flex-1 whitespace-nowrap px-3 py-2 text-[13px] sm:min-h-11 sm:flex-none sm:px-5 sm:py-3 sm:text-label-lg"
+              className="min-h-10 flex-1 whitespace-nowrap px-3 py-2 text-[13px] sm:min-h-11 sm:flex-none sm:text-label-lg"
             >
               Parler de votre réseau
             </PillLink>
@@ -210,7 +210,11 @@ export function MultiSite() {
             </p>
           </div>
           <div data-reveal className="pt-2">
-            <PillLink href={ROUTES.accompagnement}>Découvrir notre accompagnement multi-établissements</PillLink>
+            <PillLink href={ROUTES.accompagnement} className="w-full text-left sm:w-auto">
+              <span className="text-balance">
+                Découvrir notre accompagnement <span className="whitespace-nowrap">multi-établissements</span>
+              </span>
+            </PillLink>
           </div>
         </div>
       </Container>

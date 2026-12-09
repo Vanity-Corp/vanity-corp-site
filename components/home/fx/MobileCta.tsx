@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PRIMARY_CTA } from "@/lib/site-nav";
+import { ArrowChip } from "../primitives";
 
 /**
  * Persistent primary action for phones, where the navbar CTA is tucked away in the menu.
@@ -45,10 +45,10 @@ export function MobileCta() {
         href={PRIMARY_CTA.href}
         tabIndex={visible ? 0 : -1}
         aria-hidden={!visible}
-        className="pointer-events-auto inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-dark-inverse-surface px-5 py-3 font-body text-label-lg text-dark-inverse-on-surface shadow-[0_12px_32px_rgba(0,0,0,0.5)] active:scale-[0.98]"
+        className="group/pill pointer-events-auto inline-flex w-full items-center justify-between gap-3 rounded-full bg-[#F0F0F0] py-1.5 pl-6 pr-1.5 font-body text-label-lg text-dark-inverse-on-surface shadow-[0_12px_32px_rgba(0,0,0,0.5)] active:scale-[0.98]"
       >
         {PRIMARY_CTA.label}
-        <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+        <ArrowChip />
       </Link>
     </div>
   );

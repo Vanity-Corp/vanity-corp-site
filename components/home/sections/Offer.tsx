@@ -144,7 +144,7 @@ export function Expertises() {
                 </div>
                 <p className="flex-1 font-body text-body-md text-dark-on-surface-variant">{e.text}</p>
                 <div className="pt-2">
-                  <PillLink href={e.href} className="px-4 py-2.5">
+                  <PillLink href={e.href}>
                     {e.cta}
                   </PillLink>
                 </div>

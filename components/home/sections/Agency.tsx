@@ -66,7 +66,7 @@ export function Sectors() {
               key={s.title}
               data-reveal
               href={ROUTES.contact}
-              className={`group relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-panel p-6 transition-colors duration-state-change hover:border-brand-glow/60 ${glass}`}
+              className={`group relative flex flex-col justify-end overflow-hidden rounded-panel p-5 transition-colors md:min-h-[220px] md:p-6 duration-state-change hover:border-brand-glow/60 ${glass}`}
             >
               <Image
                 src={s.image}
@@ -76,17 +76,19 @@ export function Sectors() {
                 className="object-cover opacity-50 transition-transform duration-surface-enter group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-transparent" />
-              <div className="relative flex items-end justify-between gap-4">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-violet/40 bg-brand-violet/25 text-dark-primary backdrop-blur-md">
-                    <Icon aria-hidden="true" className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-headline-sm text-dark-on-surface">{s.title}</h3>
-                    <p className="mt-1 font-body text-body-md text-dark-on-surface-variant">{s.text}</p>
-                  </div>
+              {/* Phones: icon + arrow on one row, title and text below at full width.
+                  md+: icon | title + text | arrow. */}
+              <div className="relative grid grid-cols-[1fr_auto] gap-x-4 gap-y-3 md:grid-cols-[auto_1fr_auto] md:gap-y-1">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-violet/40 bg-brand-violet/25 text-dark-primary backdrop-blur-md md:col-start-1 md:row-span-2 md:row-start-1">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
                 </div>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-dark-surface-container/80 text-dark-on-surface transition-colors group-hover:bg-brand-violet">
+                <h3 className="col-span-2 font-display text-headline-sm text-dark-on-surface md:col-span-1 md:col-start-2 md:row-start-1">
+                  {s.title}
+                </h3>
+                <p className="col-span-2 font-body text-body-md text-dark-on-surface-variant md:col-span-1 md:col-start-2 md:row-start-2">
+                  {s.text}
+                </p>
+                <span className="col-start-2 row-start-1 flex h-9 w-9 shrink-0 items-center justify-center self-center justify-self-end rounded-full border border-white/15 bg-dark-surface-container/80 text-dark-on-surface transition-colors group-hover:bg-brand-violet md:col-start-3 md:row-span-2 md:self-end">
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </span>
               </div>

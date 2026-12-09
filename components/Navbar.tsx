@@ -9,6 +9,7 @@ import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { GlassShine } from "@/components/GlassShine";
+import { ArrowChip } from "@/components/home/primitives";
 import {
   EXPERTISE_LINKS,
   MAIN_LINKS,
@@ -266,10 +267,10 @@ export default function Navbar({
           <div className="flex items-center gap-2">
             <Link
               href={PRIMARY_CTA.href}
-              className="hidden items-center gap-2 rounded-2xl bg-dark-inverse-surface px-5 py-3 text-label-lg text-dark-inverse-on-surface transition-transform duration-state-change ease-state-change hover:scale-[1.02] sm:inline-flex"
+              className="group/pill hidden items-center gap-3 rounded-full bg-[#F0F0F0] py-1.5 pl-5 pr-1.5 text-label-lg text-dark-inverse-on-surface transition-transform duration-state-change ease-state-change hover:scale-[1.02] sm:inline-flex"
             >
               {PRIMARY_CTA.label}
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              <ArrowChip className="h-9 w-9" />
             </Link>
             <button
               type="button"
@@ -342,10 +343,10 @@ export default function Navbar({
               <Link
                 href={PRIMARY_CTA.href}
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl bg-dark-inverse-surface px-5 py-3 text-label-lg text-dark-inverse-on-surface"
+                className="group/pill mt-2 inline-flex items-center justify-between gap-3 rounded-full bg-[#F0F0F0] py-1.5 pl-6 pr-1.5 text-label-lg text-dark-inverse-on-surface"
               >
                 {PRIMARY_CTA.label}
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                <ArrowChip />
               </Link>
             </div>
           </div>
