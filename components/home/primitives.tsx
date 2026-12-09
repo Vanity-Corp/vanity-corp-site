@@ -37,12 +37,15 @@ export function PillLink({
   children,
   variant = "primary",
   icon = true,
+  mobileIcon = true,
   className,
 }: {
   href: string;
   children: React.ReactNode;
   variant?: "primary" | "ghost";
   icon?: boolean;
+  /** Set to false to hide the arrow below the sm breakpoint. */
+  mobileIcon?: boolean;
   className?: string;
 }) {
   return (
@@ -57,7 +60,7 @@ export function PillLink({
       )}
     >
       {children}
-      {icon && <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />}
+      {icon && <ArrowUpRight aria-hidden="true" className={cn("h-4 w-4 shrink-0", !mobileIcon && "hidden sm:block")} />}
     </Link>
   );
 }

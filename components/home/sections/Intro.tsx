@@ -47,40 +47,49 @@ export function Hero() {
         <div className="absolute -right-24 top-1/4 h-[480px] w-[480px] rounded-full bg-brand-violet/25 blur-3xl" />
       </div>
 
-      <Container className="relative pb-12 pt-36 lg:pb-16 lg:pt-44">
-        <div className="flex max-w-3xl flex-col gap-5">
+      <Container className="relative pb-8 pt-24 sm:pb-12 sm:pt-36 lg:pb-16 lg:pt-44">
+        <div className="flex max-w-3xl flex-col gap-4 sm:gap-5">
           <div data-hero-item className="flex flex-col items-start gap-2.5">
             <Eyebrow>{HERO.eyebrow}</Eyebrow>
-            <span className="inline-flex items-center rounded-full border border-white/15 bg-dark-surface-container-low/70 px-3.5 py-1 font-body text-label-md uppercase tracking-wider text-dark-on-surface-variant backdrop-blur-xl">
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-dark-surface-container-low/70 px-3.5 py-1 font-body text-label-md uppercase tracking-wider text-dark-on-surface-variant backdrop-blur-xl [@media(max-width:639px)_and_(max-height:760px)]:hidden">
               {HERO.badge}
             </span>
           </div>
 
-          <h1 data-hero-item className="font-display text-display-lg-mobile text-dark-on-surface md:text-display-lg">
+          <h1 data-hero-item className="font-display text-[28px] font-bold leading-[34px] tracking-[-0.5px] text-dark-on-surface sm:text-display-lg-mobile md:text-display-lg">
             {HERO.titleLine1}
             <br />
             {HERO.titleLead}
             <Accent>{HERO.titleAccent}</Accent>
           </h1>
 
-          <p data-hero-item className="max-w-prose text-pretty font-body text-body-lg text-dark-on-surface-variant">
+          <p data-hero-item className="max-w-prose text-pretty font-body text-[14px] leading-[22px] text-dark-on-surface-variant sm:text-body-lg">
             {HERO.body}
           </p>
 
-          <div data-hero-item className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
-            <PillLink href={ROUTES.contact} className="w-full sm:w-auto">
+          <div data-hero-item className="flex flex-row items-center gap-2 pt-1 sm:gap-3 sm:pt-2">
+            <PillLink
+              href={ROUTES.contact}
+              mobileIcon={false}
+              className="min-h-10 flex-1 whitespace-nowrap px-3 py-2 text-[13px] sm:min-h-11 sm:flex-none sm:px-5 sm:py-3 sm:text-label-lg"
+            >
               Parler de votre réseau
             </PillLink>
-            <PillLink href={ROUTES.realisations} variant="ghost" icon={false} className="w-full sm:w-auto">
-              <Play aria-hidden="true" className="h-4 w-4 text-dark-primary" />
+            <PillLink
+              href={ROUTES.realisations}
+              variant="ghost"
+              icon={false}
+              className="min-h-10 flex-1 whitespace-nowrap px-3 py-2 text-[13px] sm:min-h-11 sm:flex-none sm:px-5 sm:py-3 sm:text-label-lg"
+            >
+              <Play aria-hidden="true" className="hidden h-4 w-4 text-dark-primary sm:block" />
               Voir nos réalisations
             </PillLink>
           </div>
         </div>
 
-        <ul data-hero-item className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6">
+        <ul data-hero-item className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-4 sm:mt-12 sm:gap-x-6 sm:gap-y-3 sm:pt-6 [@media(max-width:639px)_and_(max-height:760px)]:hidden">
           {HERO.keywords.map((k) => (
-            <li key={k} className="inline-flex items-center gap-2 font-body text-label-lg text-dark-on-surface-variant">
+            <li key={k} className="inline-flex items-center gap-1.5 font-body text-[13px] font-semibold leading-5 text-dark-on-surface-variant sm:gap-2 sm:text-label-lg">
               <Check aria-hidden="true" className="h-4 w-4 text-dark-primary" />
               {k}
             </li>
