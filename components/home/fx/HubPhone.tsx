@@ -63,14 +63,14 @@ export function HubPhone() {
                   <li key={item.id} className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3">
                     <div className="min-w-0">
                       <p className="truncate text-[12px]">{item.label}</p>
-                      <p className="text-[10px] text-dark-on-surface-variant">Demandé par : {item.by}</p>
+                      <p className="text-[11px] text-dark-on-surface-variant">Demandé par : {item.by}</p>
                     </div>
                     <button
                       type="button"
                       disabled={done}
                       onClick={() => setValidated((v) => [...v, item.id])}
                       className={cn(
-                        "inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition-colors",
+                        "inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full px-4 py-2 text-[12px] font-semibold transition-colors",
                         done ? "bg-emerald-500/20 text-emerald-300" : "bg-white text-black hover:bg-white/90",
                       )}
                     >
@@ -123,14 +123,14 @@ export function HubPhone() {
               type="button"
               onClick={() => setTab(id)}
               className={cn(
-                "relative flex flex-col items-center gap-1 rounded-lg py-1.5 text-[10px] transition-colors",
+                "relative flex flex-col items-center gap-1 rounded-lg py-1.5 text-[11px] transition-colors",
                 tab === id ? "bg-brand-violet/25 text-white" : "text-dark-on-surface-variant",
               )}
             >
               <Icon aria-hidden="true" className="h-4 w-4" />
               {label}
               {id === "validations" && pending > 0 && (
-                <span className="absolute right-3 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-glow px-1 text-[9px] text-white">
+                <span className="absolute right-3 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-glow px-1 text-[10px] text-white">
                   {pending}
                 </span>
               )}

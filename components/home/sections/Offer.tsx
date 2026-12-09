@@ -41,7 +41,7 @@ export function Method() {
             return (
               <li key={step.title} data-reveal className="relative">
                 <article
-                  className={`group relative flex h-full flex-col items-center gap-3 overflow-hidden rounded-card p-5 text-center transition-all duration-surface-enter ease-surface-enter hover:-translate-y-2 hover:border-brand-glow/60 hover:shadow-[0_20px_50px_-18px_rgba(168,85,247,0.6)] ${glass}`}
+                  className={`group relative flex h-full flex-row items-start gap-4 overflow-hidden rounded-card p-5 text-left transition-all sm:flex-col sm:items-center sm:gap-3 sm:text-center duration-surface-enter ease-surface-enter hover:-translate-y-2 hover:border-brand-glow/60 hover:shadow-[0_20px_50px_-18px_rgba(168,85,247,0.6)] ${glass}`}
                 >
                   {/* Violet wash rising from the bottom */}
                   <div
@@ -55,15 +55,17 @@ export function Method() {
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-brand-violet/40 bg-brand-violet/20 text-dark-primary transition-all duration-500 ease-surface-enter group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:border-brand-glow group-hover:bg-brand-violet group-hover:text-white group-hover:shadow-[0_0_24px_rgba(168,85,247,0.7)]">
+                  <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-violet/40 bg-brand-violet/20 text-dark-primary transition-all duration-500 ease-surface-enter group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:border-brand-glow group-hover:bg-brand-violet group-hover:text-white group-hover:shadow-[0_0_24px_rgba(168,85,247,0.7)]">
                     <Icon aria-hidden="true" className="h-5 w-5" />
                   </div>
-                  <h3 className="relative font-display text-headline-sm text-dark-on-surface">
-                    {String(i + 1).padStart(2, "0")}. {step.title}
-                  </h3>
-                  <p className="relative font-body text-body-md text-dark-on-surface-variant transition-colors duration-500 group-hover:text-dark-on-surface">
-                    {step.text}
-                  </p>
+                  <div className="relative flex flex-col gap-1.5 sm:items-center sm:gap-3">
+                    <h3 className="font-display text-headline-sm text-dark-on-surface">
+                      {String(i + 1).padStart(2, "0")}. {step.title}
+                    </h3>
+                    <p className="font-body text-body-md text-dark-on-surface-variant transition-colors duration-500 group-hover:text-dark-on-surface">
+                      {step.text}
+                    </p>
+                  </div>
                 </article>
                 {i < METHOD_STEPS.length - 1 && (
                   <ArrowRight

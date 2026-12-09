@@ -70,6 +70,12 @@ export default function Navbar({
     };
   }, []);
 
+  // Lets other fixed UI (e.g. the mobile CTA bar) step aside while the menu is open.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-menu-open", mobileOpen);
+    return () => document.documentElement.removeAttribute("data-menu-open");
+  }, [mobileOpen]);
+
   const openExpertise = () => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     setExpertiseOpen(true);
@@ -81,9 +87,22 @@ export default function Navbar({
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 font-body sm:px-6 sm:pt-4">
+      {/* Scrim: swallows taps outside the open mobile menu so they never reach the page below. */}
+      {mobileOpen && (
+        <button
+          type="button"
+          aria-hidden="true"
+          tabIndex={-1}
+          onClick={() => setMobileOpen(false)}
+          className="fixed inset-0 -z-10 cursor-default bg-black/50 backdrop-blur-[2px] lg:hidden"
+        />
+      )}
       <nav
         aria-label="Navigation principale"
-        className="relative mx-auto max-w-[1240px] rounded-card border border-white/[0.18] bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.06),0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150"
+        className={cn(
+          "relative mx-auto max-w-[1240px] rounded-card border border-white/[0.18] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.06),0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-surface-enter",
+          mobileOpen ? "bg-dark-surface/95 lg:bg-white/[0.04]" : "bg-white/[0.04]",
+        )}
       >
         <GlassShine />
 
@@ -92,7 +111,7 @@ export default function Navbar({
           <Link
             href="/"
             aria-label="Vanity Corp — Accueil"
-            className="shrink-0"
+            className="inline-flex min-h-11 shrink-0 items-center"
           >
             <Image
               src="/vanity_corp_logo.svg"

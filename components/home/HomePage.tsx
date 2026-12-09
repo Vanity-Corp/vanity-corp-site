@@ -3,6 +3,7 @@
 // are small client islands under ./fx.
 import { Footer } from "@/components/Footer";
 import { CONTACT, SOCIALS } from "@/lib/site-nav";
+import { MobileCta } from "./fx/MobileCta";
 import { ScrollFx } from "./fx/ScrollFx";
 import { FAQ, STATS, TEAM_FALLBACK, type TeamMember } from "./content";
 import { ClientsStrip, Hero, MultiSite } from "./sections/Intro";
@@ -74,6 +75,7 @@ export default function HomePage({ team }: { team?: TeamMember[] }) {
       </ScrollFx>
 
       <Footer />
+      <MobileCta />
     </div>
   );
 }

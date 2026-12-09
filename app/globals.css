@@ -174,3 +174,14 @@ header-list {
     @apply w-full h-screen  text-[70px] flex items-center justify-center;
   }
 }
+
+@layer base {
+  /* Mobile: no 300ms tap delay, no grey flash on tap. */
+  a,
+  button,
+  summary,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}

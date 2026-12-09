@@ -35,7 +35,7 @@ const config = {
         "headline-sm": ["20px", { lineHeight: "28px", letterSpacing: "-0.2px", fontWeight: "600" }],
         "title-lg": ["18px", { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" }],
         "body-lg": ["16px", { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" }],
-        "body-md": ["14px", { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-md": ["15px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" }],
         "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" }],
         "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.4px", fontWeight: "600" }],
       },

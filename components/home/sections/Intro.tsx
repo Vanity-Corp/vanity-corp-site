@@ -21,7 +21,7 @@ export function Hero() {
       <div className="absolute inset-0">
         <video
           aria-hidden="true"
-          className="h-full w-full object-cover opacity-70"
+          className="h-full w-full object-cover opacity-70 motion-reduce:hidden"
           poster={SHOWREEL.poster}
           autoPlay
           muted
@@ -33,6 +33,15 @@ export function Hero() {
           <source src={SHOWREEL.tablet} type="video/mp4" media="(max-width: 1024px)" />
           <source src={SHOWREEL.desktop} type="video/mp4" />
         </video>
+        <Image
+          src={SHOWREEL.poster}
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+          aria-hidden="true"
+          className="hidden object-cover opacity-70 motion-reduce:block"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/80 to-dark-surface/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-dark-surface/50" />
         <div className="absolute -right-24 top-1/4 h-[480px] w-[480px] rounded-full bg-brand-violet/25 blur-3xl" />
@@ -58,9 +67,11 @@ export function Hero() {
             {HERO.body}
           </p>
 
-          <div data-hero-item className="flex flex-wrap items-center gap-3 pt-2">
-            <PillLink href={ROUTES.contact}>Parler de votre réseau</PillLink>
-            <PillLink href={ROUTES.realisations} variant="ghost" icon={false}>
+          <div data-hero-item className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <PillLink href={ROUTES.contact} className="w-full sm:w-auto">
+              Parler de votre réseau
+            </PillLink>
+            <PillLink href={ROUTES.realisations} variant="ghost" icon={false} className="w-full sm:w-auto">
               <Play aria-hidden="true" className="h-4 w-4 text-dark-primary" />
               Voir nos réalisations
             </PillLink>

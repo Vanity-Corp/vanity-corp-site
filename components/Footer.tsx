@@ -29,7 +29,7 @@ function Column({ title, children, className }: { title: string; children: React
   return (
     <div className={`flex flex-col gap-4 ${className ?? ""}`}>
       <p className="font-body text-label-lg text-dark-on-surface">{title}</p>
-      <ul className="flex flex-col gap-2.5 font-body text-body-md text-dark-on-surface-variant">
+      <ul className="flex flex-col font-body text-body-md text-dark-on-surface-variant lg:gap-2.5">
         {children}
       </ul>
     </div>
@@ -39,7 +39,7 @@ function Column({ title, children, className }: { title: string; children: React
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="transition-colors duration-state-change hover:text-dark-primary">
+      <Link href={href} className="inline-flex min-h-11 items-center transition-colors duration-state-change hover:text-dark-primary lg:min-h-0">
         {children}
       </Link>
     </li>
@@ -47,7 +47,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 }
 
 const socialClass =
-  "flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-dark-on-surface-variant transition-colors duration-state-change hover:border-brand-glow/60 hover:text-dark-on-surface";
+  "flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-dark-on-surface-variant transition-colors duration-state-change hover:border-brand-glow/60 hover:text-dark-on-surface";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -97,22 +97,24 @@ export function Footer() {
 
         <Column title="Zones">
           {ZONES.map((z) => (
-            <li key={z}>{z}</li>
+            <li key={z} className="py-2 lg:py-0">
+              {z}
+            </li>
           ))}
         </Column>
 
         <Column title="Contact" className="col-span-2 sm:col-span-1">
           <li>
-            <Link href={ROUTES.contact} className="text-dark-primary hover:underline">
+            <Link href={ROUTES.contact} className="inline-flex min-h-11 items-center text-dark-primary hover:underline lg:min-h-0">
               Parler de votre projet
             </Link>
           </li>
           <li>
-            <a href={`mailto:${CONTACT.email}`} className="hover:text-dark-primary">
+            <a href={`mailto:${CONTACT.email}`} className="inline-flex min-h-11 items-center hover:text-dark-primary lg:min-h-0">
               {CONTACT.email}
             </a>
           </li>
-          <li>{CONTACT.locality}</li>
+          <li className="py-2 lg:py-0">{CONTACT.locality}</li>
           <li className="flex items-center gap-2.5 pt-2">
             <a href={SOCIALS.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer" className={socialClass}>
               <Instagram className="h-4 w-4" aria-hidden="true" />
@@ -130,7 +132,7 @@ export function Footer() {
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-6 py-5 text-body-md text-dark-outline sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} Vanity Corp. Tous droits réservés.</p>
-          <Link href={ROUTES.legal} className="hover:text-dark-on-surface">
+          <Link href={ROUTES.legal} className="inline-flex min-h-11 items-center hover:text-dark-on-surface sm:min-h-0">
             Mentions légales
           </Link>
         </div>

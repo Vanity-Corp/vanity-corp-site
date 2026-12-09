@@ -49,7 +49,7 @@ export function PillLink({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-body text-label-lg transition duration-state-change ease-state-change",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 font-body text-label-lg transition duration-state-change ease-state-change",
         variant === "primary"
           ? "bg-dark-inverse-surface text-dark-inverse-on-surface hover:scale-[1.02]"
           : "border border-white/15 bg-white/5 text-dark-on-surface backdrop-blur-xl hover:border-brand-glow/50 hover:bg-white/10",
