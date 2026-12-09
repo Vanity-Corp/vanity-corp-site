@@ -51,7 +51,7 @@ export function Method() {
                   {/* Big step number watermark */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-2 -top-4 font-display text-[88px] leading-none text-white/[0.04] transition-all duration-500 group-hover:-translate-x-2 group-hover:translate-y-2 group-hover:text-brand-glow/20"
+                    className="pointer-events-none absolute -right-2 -top-4 font-display text-[5.5rem] leading-none text-white/[0.04] transition-all duration-500 group-hover:-translate-x-2 group-hover:translate-y-2 group-hover:text-brand-glow/20"
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>

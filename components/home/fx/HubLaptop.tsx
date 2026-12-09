@@ -45,7 +45,7 @@ function LaptopMockup() {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[640px] px-[5%] pb-8 pt-4">
+    <div className="relative mx-auto w-full max-w-[40rem] px-[5%] pb-8 pt-4">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-[12%] bottom-2 h-12 rounded-[50%] bg-brand-violet/40 blur-2xl"
@@ -60,7 +60,7 @@ function LaptopMockup() {
           {/* Lid */}
           <motion.div
             style={{ rotateX: lidSpring, transformOrigin: "50% 100%", transformStyle: "preserve-3d" }}
-            className="relative rounded-t-[18px] border border-white/20 bg-[#0a0a0d] p-[1.8%] pb-[2.4%] shadow-[0_30px_80px_-24px_rgba(124,58,237,0.65)]"
+            className="relative rounded-t-[1.125rem] border border-white/20 bg-[#0a0a0d] p-[1.8%] pb-[2.4%] shadow-[0_30px_80px_-24px_rgba(124,58,237,0.65)]"
           >
             <span
               aria-hidden="true"
@@ -68,7 +68,7 @@ function LaptopMockup() {
             />
             <div
               ref={screenRef}
-              className="relative overflow-hidden rounded-[6px] bg-black"
+              className="relative overflow-hidden rounded-[0.375rem] bg-black"
               style={{ aspectRatio: `${SCREEN_W} / ${SCREEN_H}` }}
             >
               <div
@@ -87,7 +87,7 @@ function LaptopMockup() {
           {/* Base */}
           <div
             aria-hidden="true"
-            className="relative -mx-[5%] h-3.5 rounded-b-[22px] rounded-t-[3px] border-x border-b border-white/15 bg-gradient-to-b from-[#9a95a8] via-[#5f5a6b] to-[#2a2631] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]"
+            className="relative -mx-[5%] h-3.5 rounded-b-[1.375rem] rounded-t-[0.1875rem] border-x border-b border-white/15 bg-gradient-to-b from-[#9a95a8] via-[#5f5a6b] to-[#2a2631] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]"
           >
             <span className="absolute left-1/2 top-0 h-1.5 w-[18%] -translate-x-1/2 rounded-b-xl bg-gradient-to-b from-[#17151c] to-[#3a3544]" />
           </div>

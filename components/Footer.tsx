@@ -54,9 +54,9 @@ export function Footer() {
   const hasArticles = useHasArticles();
 
   return (
-    <footer className="relative w-full rounded-t-[40px] border border-b-0 border-white/[0.18] bg-white/[0.04] font-body text-dark-on-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-2xl backdrop-saturate-150">
+    <footer className="relative w-full rounded-t-[2.5rem] border border-b-0 border-white/[0.18] bg-white/[0.04] font-body text-dark-on-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-2xl backdrop-saturate-150">
       <GlassShine />
-      <div className="relative mx-auto grid max-w-[1240px] grid-cols-2 gap-x-6 gap-y-10 px-6 py-14 sm:grid-cols-3 lg:grid-cols-[1.4fr_repeat(5,1fr)] lg:gap-8">
+      <div className="relative mx-auto grid max-w-page grid-cols-2 gap-x-6 gap-y-10 px-6 py-14 sm:grid-cols-3 lg:grid-cols-[1.4fr_repeat(5,1fr)] lg:gap-8">
         <div className="col-span-2 flex flex-col gap-3 sm:col-span-3 lg:col-span-1">
           <Link href="/" aria-label="Vanity Corp — Accueil" className="w-fit">
             <Image
@@ -130,7 +130,7 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-white/10">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-6 py-5 text-body-md text-dark-outline sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-page flex-col gap-3 px-6 py-5 text-body-md text-dark-outline sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} Vanity Corp. Tous droits réservés.</p>
           <Link href={ROUTES.legal} className="inline-flex min-h-11 items-center hover:text-dark-on-surface sm:min-h-0">
             Mentions légales

@@ -66,7 +66,7 @@ export function Sectors() {
               key={s.title}
               data-reveal
               href={ROUTES.contact}
-              className={`group relative flex flex-col justify-end overflow-hidden rounded-panel p-5 transition-colors md:min-h-[220px] md:p-6 duration-state-change hover:border-brand-glow/60 ${glass}`}
+              className={`group relative flex flex-col justify-end overflow-hidden rounded-panel p-5 transition-colors md:min-h-[13.75rem] md:p-6 duration-state-change hover:border-brand-glow/60 ${glass}`}
             >
               <Image
                 src={s.image}

@@ -52,8 +52,8 @@ export default function HomePage({ team }: { team?: TeamMember[] }) {
 
       {/* Ambient studio glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/4 top-[30%] h-[640px] w-[640px] rounded-full bg-brand-violet/10 blur-3xl" />
-        <div className="absolute -right-32 top-[60%] h-[520px] w-[520px] rounded-full bg-brand-glow/10 blur-3xl" />
+        <div className="absolute left-1/4 top-[30%] h-[40rem] w-[40rem] rounded-full bg-brand-violet/10 blur-3xl" />
+        <div className="absolute -right-32 top-[60%] h-[32.5rem] w-[32.5rem] rounded-full bg-brand-glow/10 blur-3xl" />
       </div>
 
       <ScrollFx>

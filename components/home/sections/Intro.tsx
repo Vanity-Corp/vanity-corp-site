@@ -44,11 +44,11 @@ export function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/80 to-dark-surface/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-dark-surface/50" />
-        <div className="absolute -right-24 top-1/4 h-[480px] w-[480px] rounded-full bg-brand-violet/25 blur-3xl" />
+        <div className="absolute -right-24 top-1/4 h-[30rem] w-[30rem] rounded-full bg-brand-violet/25 blur-3xl" />
       </div>
 
       <Container className="relative pb-8 pt-24 sm:pb-12 sm:pt-36 lg:pb-16 lg:pt-44">
-        <div className="flex max-w-3xl flex-col gap-4 sm:gap-5">
+        <div className="flex max-w-3xl flex-col gap-4 sm:gap-5 min-[2200px]:max-w-[62rem]">
           <div data-hero-item className="flex flex-col items-start gap-2.5">
             <Eyebrow>{HERO.eyebrow}</Eyebrow>
             <span className="inline-flex items-center rounded-full border border-white/15 bg-dark-surface-container-low/70 px-3.5 py-1 font-body text-label-md uppercase tracking-wider text-dark-on-surface-variant backdrop-blur-xl [@media(max-width:639px)_and_(max-height:760px)]:hidden">
@@ -56,14 +56,14 @@ export function Hero() {
             </span>
           </div>
 
-          <h1 data-hero-item className="font-display text-[28px] font-bold leading-[34px] tracking-[-0.5px] text-dark-on-surface sm:text-display-lg-mobile md:text-display-lg">
+          <h1 data-hero-item className="font-display text-[1.75rem] font-bold leading-[2.125rem] tracking-[-0.5px] text-dark-on-surface sm:text-display-lg-mobile md:text-display-lg min-[2200px]:text-[4.5rem] min-[2200px]:leading-[1.08]">
             {HERO.titleLine1}
             <br />
             {HERO.titleLead}
             <Accent>{HERO.titleAccent}</Accent>
           </h1>
 
-          <p data-hero-item className="max-w-prose text-pretty font-body text-[14px] leading-[22px] text-dark-on-surface-variant sm:text-body-lg">
+          <p data-hero-item className="max-w-prose text-pretty font-body text-[0.875rem] leading-[1.375rem] text-dark-on-surface-variant sm:text-body-lg min-[2200px]:max-w-[44rem] min-[2200px]:text-[1.25rem] min-[2200px]:leading-[1.7rem]">
             {HERO.body}
           </p>
 
@@ -71,7 +71,7 @@ export function Hero() {
             <PillLink
               href={ROUTES.contact}
               mobileIcon={false}
-              className="min-h-10 flex-1 whitespace-nowrap px-3 py-2 text-[13px] sm:min-h-11 sm:flex-none sm:text-label-lg"
+              className="min-h-10 flex-1 whitespace-nowrap px-3 py-2 text-[0.8125rem] sm:min-h-11 sm:flex-none sm:text-label-lg"
             >
               Parler de votre réseau
             </PillLink>
@@ -79,7 +79,7 @@ export function Hero() {
               href={ROUTES.realisations}
               variant="ghost"
               icon={false}
-              className="min-h-10 flex-1 whitespace-nowrap px-3 py-2 text-[13px] sm:min-h-11 sm:flex-none sm:px-5 sm:py-3 sm:text-label-lg"
+              className="min-h-10 flex-1 whitespace-nowrap px-3 py-2 text-[0.8125rem] sm:min-h-11 sm:flex-none sm:px-5 sm:py-3 sm:text-label-lg"
             >
               <Play aria-hidden="true" className="hidden h-4 w-4 text-dark-primary sm:block" />
               Voir nos réalisations
@@ -89,7 +89,7 @@ export function Hero() {
 
         <ul data-hero-item className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-4 sm:mt-12 sm:gap-x-6 sm:gap-y-3 sm:pt-6 [@media(max-width:639px)_and_(max-height:760px)]:hidden">
           {HERO.keywords.map((k) => (
-            <li key={k} className="inline-flex items-center gap-1.5 font-body text-[13px] font-semibold leading-5 text-dark-on-surface-variant sm:gap-2 sm:text-label-lg">
+            <li key={k} className="inline-flex items-center gap-1.5 font-body text-[0.8125rem] font-semibold leading-5 text-dark-on-surface-variant sm:gap-2 sm:text-label-lg">
               <Check aria-hidden="true" className="h-4 w-4 text-dark-primary" />
               {k}
             </li>
@@ -139,7 +139,7 @@ export function MultiSite() {
     <section id="multi-etablissements" className="scroll-mt-28 py-16 lg:py-24">
       <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
         {/* Two establishments, two tilting 3D cards */}
-        <div data-reveal className="relative h-[380px] sm:h-[440px] lg:col-span-6">
+        <div data-reveal className="relative h-[23.75rem] sm:h-[27.5rem] lg:col-span-6">
           <div className="absolute -inset-6 rounded-full bg-brand-violet/20 blur-3xl" aria-hidden="true" />
 
           <TiltCard className="absolute left-0 top-0 z-10 h-[64%] w-[72%] -rotate-3" innerClassName="rounded-panel">

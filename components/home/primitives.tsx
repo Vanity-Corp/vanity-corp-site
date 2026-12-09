@@ -7,7 +7,7 @@ export const glass =
   "border border-white/10 bg-dark-surface-container-low/60 backdrop-blur-xl";
 
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("mx-auto w-full max-w-[1240px] px-6", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-page px-6", className)}>{children}</div>;
 }
 
 export function Eyebrow({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -22,7 +22,7 @@ export function SectionTitle({ className, children }: { className?: string; chil
   return (
     <h2
       className={cn(
-        "text-balance font-display text-headline-lg-mobile text-dark-on-surface md:text-headline-lg",
+        "text-balance font-display text-headline-lg-mobile text-dark-on-surface md:text-headline-lg min-[2200px]:text-[3rem] min-[2200px]:leading-[1.12]",
         className,
       )}
     >

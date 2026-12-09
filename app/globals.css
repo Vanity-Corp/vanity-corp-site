@@ -185,3 +185,11 @@ header-list {
     -webkit-tap-highlight-color: transparent;
   }
 }
+
+@layer base {
+  /* Wide screens: scale the whole UI (rem-based) with the viewport height once it exceeds 1080px,
+     so text, spacing and the page width grow together instead of leaving a small island. */
+  html {
+    font-size: clamp(100%, 1.48148vh, 150%);
+  }
+}

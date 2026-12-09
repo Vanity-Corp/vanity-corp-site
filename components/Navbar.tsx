@@ -95,19 +95,19 @@ export default function Navbar({
           aria-hidden="true"
           tabIndex={-1}
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 -z-10 cursor-default bg-black/50 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 -z-10 cursor-default bg-black/50 backdrop-blur-[0.125rem] lg:hidden"
         />
       )}
       <nav
         aria-label="Navigation principale"
         className={cn(
-          "relative mx-auto max-w-[1240px] rounded-card border border-white/[0.18] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.06),0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-surface-enter",
+          "relative mx-auto max-w-page rounded-card border border-white/[0.18] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.06),0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-surface-enter",
           mobileOpen ? "bg-dark-surface/95 lg:bg-white/[0.04]" : "bg-white/[0.04]",
         )}
       >
         <GlassShine />
 
-        <div className="relative flex h-16 items-center justify-between gap-4 pl-6 pr-3 lg:h-[72px] lg:pl-8">
+        <div className="relative flex h-16 items-center justify-between gap-4 pl-6 pr-3 lg:h-[4.5rem] lg:pl-8">
           {/* Logo */}
           <Link
             href="/"
@@ -172,7 +172,7 @@ export default function Navbar({
                     <Link
                       href={featured.href}
                       tabIndex={expertiseOpen ? 0 : -1}
-                      className="group flex w-[230px] flex-col items-center rounded-card border border-white/10 bg-gradient-to-b from-brand-violet/25 to-transparent p-4 text-center transition-colors duration-state-change hover:border-brand-glow/60"
+                      className="group flex w-[14.375rem] flex-col items-center rounded-card border border-white/10 bg-gradient-to-b from-brand-violet/25 to-transparent p-4 text-center transition-colors duration-state-change hover:border-brand-glow/60"
                     >
                       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-dark-surface/60">
                         <Image
@@ -196,7 +196,7 @@ export default function Navbar({
                     </Link>
 
                     {/* Other expertises */}
-                    <ul className="flex w-[340px] flex-col gap-3">
+                    <ul className="flex w-[21.25rem] flex-col gap-3">
                       {others.map((l) => (
                         <li key={l.href} className="flex-1">
                           <Link
